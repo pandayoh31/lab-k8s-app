@@ -1,0 +1,8 @@
+---
+apiVersion: storage.k8s.io/v1          # GROUP/VERSION lus dans kubectl explain
+kind: StorageClass
+metadata:
+  name: nfs-static
+provisioner: kubernetes.io/no-provisioner
+reclaimPolicy: Retain
+volumeBindingMode: Immediate

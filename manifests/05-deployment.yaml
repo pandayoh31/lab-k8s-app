@@ -1,0 +1,29 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: esgi-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web            # (1) quels pods ce Deployment gère
+  template:               # le modèle de pod à fabriquer
+    metadata:
+      labels:
+        app: web          # (1) l'étiquette posée sur chaque pod
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html   # (2) quel volume monter...
+              mountPath: /usr/share/nginx/html   # ...et où dans le conteneur
+      volumes:
+        - name: html       # (2) le nom interne du volume
+          persistentVolumeClaim:
+            claimName: pvc-web     # (3) quel PVC utiliser
+
